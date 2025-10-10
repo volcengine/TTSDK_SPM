@@ -4,7 +4,7 @@
 
 1. 在您的 Xcode 工程中，单击 **Package Dependencies** 页签下的 **+** 按钮。  
 ![img](./images/add_spm.PNG)
-1. 在弹出的对话框右上角，输入 `git@github.com``:volcengine/TTSDK_SPM.git`，输入要集成的 SDK 版本号，并单击 **Add Package**，添加 TTSDK 依赖。  
+1. 在弹出的对话框右上角，输入 `git@github.com:volcengine/TTSDK_SPM.git`，输入要集成的 SDK 版本号，并单击 **Add Package**，添加 TTSDK 依赖。  
 ![img](./images/add_ttsdk_spm.PNG)	> 	推荐选择 **Exact Version** 作为 **Dependency Rule**。  
 
 
