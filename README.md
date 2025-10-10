@@ -1,4 +1,4 @@
-本仓库是 TTSDK 的官方 Swift Package Manager (SPM) 发行版。关于 TTSDK 的功能详情，请参考对应的官网产品页：[视频点播](https%3A%2F%2Fwww.volcengine.com%2Fdocs%2F4%2F100095) ｜ [视频直播](https%3A%2F%2Fwww.volcengine.com%2Fdocs%2F6469%2F81141)  
+本仓库是 TTSDK 的官方 Swift Package Manager (SPM) 发行版。关于 TTSDK 的功能详情，请参考对应的官网产品页：[视频点播](https://www.volcengine.com/docs/4/100095) ｜ [视频直播](https://www.volcengine.com/docs/6469/81141)  
 
 ### 集成方式
 
@@ -21,5 +21,5 @@
 ### 相关文档
 
 如需更详细的功能集成说明和 API 文档，请参考官网文档：  
-- 视频直播：https://www.volcengine.com/docs/6469/81141  
-- 视频点播：https://www.volcengine.com/docs/4/52  
+- [视频直播](https://www.volcengine.com/docs/6469/81141)
+- [视频点播](https://www.volcengine.com/docs/4/52)
