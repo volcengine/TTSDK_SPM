@@ -25,7 +25,7 @@
 		<string>iPhoneSimulator</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>109639158</string>
+	<string>109638918</string>
 	<key>DTCompiler</key>
 	<string>com.apple.compilers.llvm.clang.1_0</string>
 	<key>DTPlatformBuild</key>
@@ -45,9 +45,9 @@
 	<key>MinimumOSVersion</key>
 	<string>11.0</string>
 	<key>TTSDK_IDENTIFIER</key>
-	<string>d53655307813e80da6073e8eb9a5caba_29b71d14c085b6bc3005c5bc40427af4</string>
+	<string>d53655307813e80da6073e8eb9a5caba_8c090f668a0c7d280515d317c8076b8d</string>
 	<key>TTSDK_VERSION_STRING</key>
-	<string>1.47.3-standard</string>
+	<string>1.47.3-premium</string>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>
