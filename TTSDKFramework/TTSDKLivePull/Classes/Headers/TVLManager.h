@@ -72,6 +72,12 @@
  */
 + (NSDictionary *_Nullable)executeCommand:(NSInteger)SDKType command:(NSInteger)command hashCode:(NSInteger)hashCode info:(NSDictionary *_Nullable) info;
 
+/**
+ * Update video stream transmission state if possible.
+ * @param transmissionEnabled Video stream transmission enabled or not.
+ */
+- (void)updateVideoStreamTransmissionStateIfPossible:(BOOL)transmissionEnabled;
+
 @end
 
 @interface TVLManager (SEI)

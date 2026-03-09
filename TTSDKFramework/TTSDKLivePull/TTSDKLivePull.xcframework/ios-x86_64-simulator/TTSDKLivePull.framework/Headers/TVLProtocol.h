@@ -25,6 +25,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @optional
 
+- (BOOL)playerItem:(TVLPlayerItem *)playerItem willApplyRecommendedStartUpResolution:(nullable TVLMediaResolutionType)recommendedResolution decisionInfo:(NSDictionary *)decisionInfo;
+
 - (void)playerItem:(TVLPlayerItem* _Nonnull)playerItem didSwitchFromPreviousPreferences:(TVLPlayerItemPreferences* _Nonnull)previousPreferences toCurrentPreferences:(TVLPlayerItemPreferences* _Nonnull)currentPreferences;
 
 - (void)playerItem:(TVLPlayerItem* _Nonnull)playerItem willSwitchFromPreferences:(TVLPlayerItemPreferences* _Nonnull)fromPreferences toPreferences:(TVLPlayerItemPreferences* _Nonnull)toPreferences;
