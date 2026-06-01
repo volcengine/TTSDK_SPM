@@ -67,9 +67,11 @@ typedef NS_ENUM(NSInteger, TVLErrorCode) {
     TVLPlayerCoreErrorQuicLoadError         = -499499,
     TVLPlayerCoreErrorQuicConnDowngrade     = -499495,
     TVLPlayerCoreErrorQuicConnNeedRetry     = -499494,
-
+    
     TVLPlayerCoreErrorDRMFairPlayError     = -500001,
     TVLPlayerCoreErrorDRMFairPlayLicenseRequestError     = -500002,
+
+    TVLPlayerCoreErrorLiveIOLoadFailed      = -700000,
 };
 
 typedef NS_ENUM(NSUInteger, TVLErrorType) {

@@ -38,7 +38,6 @@ enum VolcBaseLogLevel {
 
 
 struct VolcBaseLogConfig {
-    explicit VolcBaseLogConfig();
     /**
      * @brief log_path, path of write log, if 'log_path' is nullptr, will use the default path.
      *        default path:
@@ -97,6 +96,8 @@ struct VolcBaseLogConfig {
     const char* query_url;// = NULL;
 
     uint64_t http_timeout;
+
+    int enable_log_optimize;// = 1;
 };
 
 /**
@@ -117,6 +118,14 @@ VOLCBASE_API int64_t VolcBaseLogInit(struct VolcBaseLogConfig config, int busine
  * @param category
  */
 VOLCBASE_API void VolcBaseLogUnInit(int64_t category);
+
+
+/**
+ * @brief Destroy all the created log pointer.
+ *        Reference counting is used internally, and when the reference count is 0, it will be truly destroyed.
+ * @param category
+ */
+VOLCBASE_API void VolcBaseLogUnInitAll();
 
 /**
  * @brief Whether to actively open http loop polling to check if there is a return command

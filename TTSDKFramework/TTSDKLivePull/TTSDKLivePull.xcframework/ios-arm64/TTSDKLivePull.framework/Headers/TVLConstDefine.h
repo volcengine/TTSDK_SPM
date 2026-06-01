@@ -51,7 +51,8 @@ typedef NS_ENUM(NSUInteger, TVLABRStrategyType) {
 };
 
 typedef NS_ENUM(NSUInteger, TVLABRStrategySubtype) {
-    TVLABRStrategySubtypeFakeResolution = 0,
+    TVLABRStrategySubtypeABR = 0,
+    TVLABRStrategySubtypeStartUpResolution = 1,
 };
 
 typedef NSDictionary *_Nullable(^TVLOptimumNodeInfoRequest)(NSString *_Nonnull playURL);
@@ -365,6 +366,20 @@ typedef NS_ENUM(NSInteger, TVLSessionIDVersion) {
     TVLSessionIDVersion0,
     TVLSessionIDVersion1,
     TVLSessionIDVersion2
+};
+
+typedef NS_ENUM(NSInteger, TVLBatteryState) {
+    TVLBatteryStateUnknown = -1,
+    TVLBatteryStateUnplugged = 0,
+    TVLBatteryStateCharging = 1,
+    TVLBatteryStateChargingFull = 2,
+};
+
+typedef NS_ENUM(NSInteger, TVLAudioStereoPlaybackPosition) {
+    TVLAudioStereoPlaybackPositionBeforeLoudness,
+    TVLAudioStereoPlaybackPositionAfterLoudness
+
+
 };
 
 extern NSString *_Nullable const kLiveErrorMessageKey;

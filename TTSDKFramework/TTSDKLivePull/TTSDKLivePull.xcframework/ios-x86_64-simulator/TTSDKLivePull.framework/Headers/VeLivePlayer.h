@@ -4,8 +4,8 @@
  @brief VeLivePlayer
 */
 
-#import "TVLManager+Interface.h"
 #import "VeLivePlayerObserver.h"
+#import "VeLivePlayerStreamData.h"
 
 @class VeLivePlayerLogConfig;
 
@@ -51,7 +51,18 @@ NS_ASSUME_NONNULL_BEGIN
  * @type api
  * @brief The live player.
  */
+@interface TVLManager : NSObject @end
 @interface TVLManager (VeLivePlayer)
+/**
+ * @locale zh
+ * @type api
+ * @brief 直播播放器。
+ */
+/**
+ * @locale en
+ * @type api
+ * @brief The live player.
+ */
 
 /**
  * @locale zh
@@ -386,23 +397,6 @@ NS_ASSUME_NONNULL_BEGIN
  */
 - (void)setPlayStreamData:(VeLivePlayerStreamData *_Nonnull)streamData;
 
-
-/**
- * @locale en
- * @list 
- * @hidden (iOS)
- * @param item
- */
-/**
- * @locale zh
- * @list
- * @hidden (iOS)
- * @brief 预创建播放器。
- * @notes 调用本方法会提前触发播放准备工作，包括预建连等。
- * @param item 待播放的直播流信息。
- */
-- (void)prepare:(TVLPlayerItem *_Nonnull)item;
-
 /**
  * @locale zh
  * @type api
@@ -425,6 +419,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /**
  * @locale zh
+ * @hidden (iOS)
  * @type api
  * @brief 暂停播放。
  * @notes 调用本方法暂停播放后，会触发 [onPlayerStatusUpdate:status:](188119#VeLivePlayerObserver-onplayerstatusupdate-status) 播放器状态回调。
@@ -433,6 +428,7 @@ NS_ASSUME_NONNULL_BEGIN
  */
 /**
  * @locale en
+ * @hidden (iOS)
  * @type api
  * @brief Pauses playback.
  * @notes <br/>
@@ -440,7 +436,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @list playerMethod
  * @order 11
  */
-- (void)pause;
+- (void)pause DEPRECATED_MSG_ATTRIBUTE("This API is deprecated and it's use is not recommended. You can use `stop` instead.");
 
 /**
  * @locale zh
@@ -503,6 +499,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @notes <br/>
  *        - 需要在调用 [setPlayStreamData:](#TVLManager(VeLivePlayer)-setplaystreamdata) 设置多档位后，调用本方法切换播放器的清晰度档位。
  *        - 调用本方法成功切换档位后，会触发清晰度档位变化 [onResolutionSwitch:resolution:error:reason:](188119#VeLivePlayerObserver-onresolutionswitch-resolution-error-reason) 回调。
+ *        - 为避免在切换清晰度档位时出现黑屏或卡顿，可将 enableSmoothSwitchResolution{@link #VeLivePlayerStreamData#enableSmoothSwitchResolution} 设置为 `YES`。
  * @list playerMethod
  * @order 14
  * @param resolution 设置清晰度的目标档位，详情请参见 [VeLivePlayerResolution](188121#VeLivePlayerResolution) 。
@@ -517,6 +514,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @notes <br/>
  *        - Call [setPlayStreamData:](#TVLManager(VeLivePlayer)-setplaystreamdata) to set multiple resolutions before calling this method.
  *        - Once the player switches to the new resolution after you call this method, the [onResolutionSwitch:resolution:error:reason:](docs-player-sdk-for-ios-callback#VeLivePlayerObserver-onresolutionswitch-resolution-error-reason) callback is triggered.
+ *        - To avoid black screens or lag when switching resolutions, set enableSmoothSwitchResolution{@link #VeLivePlayerStreamData#enableSmoothSwitchResolution} to `YES`.
  * @list playerMethod
  * @order 14
  * @param resolution The video resolution. See VeLivePlayerResolution{@link #VeLivePlayerResolution} for details.
@@ -656,7 +654,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @brief 设置视频帧回调。
  * @notes 
  *        - 您可以在使用外部渲染的场景下调用本方法，订阅视频帧的解码数据。
- *        - 调用本方法后，会触发 onRenderVideoFrame:videoFrame:回调，回调消息中包含每个视频帧的详细数据。
+ *        - 调用本方法后，会触发 onRenderVideoFrame:videoFrame:{@link #VeLivePlayerObserver#onRenderVideoFrame:videoFrame:} 回调，回调消息中包含每个视频帧的详细数据。
  *        - 如果您使用外部渲染，需要保证音视频同步。
  * @list playerMethod
  * @order 20
@@ -672,7 +670,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @brief Sets the video frame observer.
  * @notes 
  *        - You can call this method to subscribe to decoded video data for external rendering.
- *        - After you call this method, the onRenderVideoFrame:videoFrame:is triggered once the SDK receives a video frame. The callback contains detailed information of the video frame.
+ *        - After you call this method, the onRenderVideoFrame:videoFrame:{@link #VeLivePlayerObserver#onRenderVideoFrame:videoFrame:} is triggered once the SDK receives a video frame. The callback contains detailed information of the video frame.
  *        - If you use external rendering, you need to make sure the video and audio are synchronized.
  * @list playerMethod
  * @order 20
@@ -739,7 +737,7 @@ NS_ASSUME_NONNULL_BEGIN
  * @type api
  * @brief Enables or disables super resolution.
  * @notes <br/>
- *        - Call this method after receiving the onFirstVideoFrameRender:isFirstFrame:callback, or during playback.
+ *        - Call this method after receiving the onFirstVideoFrameRender:isFirstFrame:{@link #VeLivePlayerObserver#onFirstVideoFrameRender:isFirstFrame:} callback, or during playback.
  *        - Support calling this method during playback to turn on or off super-resolution.
  *        - If the SDK fails to enable super resolution due to device model, video resolution or frame rate, you will receive the [onStreamFailedOpenSuperResolution:error:](docs-player-sdk-for-ios-callback#VeLivePlayerObserver-onstreamfailedopensuperresolution-error).
  * @list playerMethod
@@ -749,6 +747,24 @@ NS_ASSUME_NONNULL_BEGIN
  *        - `NO`: Turn off.
  */
 - (void)setEnableSuperResolution:(BOOL)enable;
+
+/**
+ * @locale zh
+ * @brief 设置是否开启视频锐化。开启后，可以使视频中的边缘和细节更加突出，使画面看起来更加清晰和生动。
+ * @list playerMethod
+ * @param enable 是否开启视频锐化。默认值为 `NO`。取值如下：
+ *        - `YES`：开启；
+ *        - `NO`：关闭。
+ */
+/**
+ * @locale en
+ * @brief Sets whether to enable video sharpening. If enabled, the edges and details in the video become more pronounced, making the visuals appear clearer and more vivid.
+ * @list playerMethod
+ * @param enable Whether to enable video sharpening. The default value is `NO`. Valid values:
+ *        - `YES`: Enable.
+ *        - `NO`: Disable.
+ */
+- (void)setEnableSharpen:(BOOL)enable;
 
 /**
  * @locale zh

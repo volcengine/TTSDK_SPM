@@ -119,7 +119,7 @@ typedef NS_ENUM(NSUInteger, TVLPlayerOption) {
     TVLPlayerOptionRTCPlayerEnabled,
     TVLPlayerOptionRTCPlayerInstance,
     TVLPlayerOptionRTCPlayerConfiguration,
-    TVLPlayerOptionRTCPlayerSessionID,
+    TVLPlayerOptionRTCStartPlayStatsString,
     TVLPlayerOptionRTCStatisticsInfo,
     TVLPlayerOptionRTCInitedTimestamp,
     TVLPlayerOptionRTMDNSFinshedTimestamp,
@@ -436,6 +436,9 @@ typedef NS_ENUM(NSUInteger, TVLPlayerOption) {
     TVLPlayerOptionAudioOutletDBValueSI,
     TVLPlayerOptionAudioRMSMonitorEnabled,
     TVLPlayerOptionAudioDecoderDBValueSI,
+    TVLPlayerOptionAudioOutletDBListSI,
+    TVLPlayerOptionAudioDecoderDBListSI,
+    
     TVLPlayerOptionAudioLoudnessStrategy3NoiseGateCompressRatioSI,
     TVLPlayerOptionAudioLoudnessStrategy3ShorttermLoudnessSI,
     TVLPlayerOptionAudioLoudnessStrategy3MomentaryLoudnessSI,
@@ -474,6 +477,11 @@ typedef NS_ENUM(NSUInteger, TVLPlayerOption) {
     TVLPlayerOptionIsThreadPriorityValue,
     TVLPlayerOptionIsDynamicThreadPriorityValue,
 
+    TVLPLayerOptionFormaterCurrentAudioPTS,
+
+    TVLPlayerOptionSharpenSuccessRate,
+    TVLPlayerOptionSharpenAverageCostTime,
+
     TVLPlayerOptionIntMinGuard = 40000,
     // option start from here, set and get directly from player, not need to add in map;
     
@@ -498,6 +506,7 @@ typedef NS_ENUM(NSUInteger, TVLPlayerOption) {
     TVLPlayerOptionEnableRecoverOriginalPts = 42710,
     
     TVLPlayerOptionEnableBMFNewInterface = 42801,
+    TVLPlayerOptionEnableMetalLayerColorSpaceSetupWait = 42878,
     
     TVLPlayerOptionEnableTolerantAudioDecodeError = 46509,
     TVLPlayerOptionTolerantAudioDecodeErrorCount = 46510,
@@ -548,6 +557,16 @@ typedef NS_ENUM(NSUInteger, TVLPlayerOption) {
     TVLPlayerOptionLiveIOMetrics,
     TVLPlayerOptionLiveIOSetPrePlayInfo,
     TVLPlayerOptionLiveIOP2PInfo,
+    TVLPlayerOptionLiveIOGetMultiPathNetworkType,
+    TVLPlayerOptionSetLiveIODemuxerHandle,
+    TVLPlayerOptionLiveIOLiveDemuxerHandle,
+    TVLPlayerOptionLiveIOGetRtmFlowSize,
+    TVLPlayerOptionLiveIOGetRtmIOPlayTime,
+    TVLPlayerOptionLiveIOGetHttpPatchDtsSize,
+    TVLPlayerOptionLiveIOGetHttpSubstreamSize,
+    TVLPlayerOptionLiveIOPcdnRtsTaskHandler,
+    TVLPlayerOptionLiveIOSetLivePlayerStatus,
+    TVLPlayerOptionLiveIOVideoRenderFps,
     // use by LOB(line of business) before play, to choose rtc\quic\... etc.
     TVLPlayerOptionSpecifySceneForLOB,
     
@@ -585,6 +604,10 @@ typedef NS_ENUM(NSUInteger, TVLPlayerOption) {
     TVLPlayerOptionAudioLivebalance3ConfigEnable,
     TVLPlayerOptionAudioSoftGainEnable,
     TVLPlayerOptionAudioSoftGainValue,
+    TVLPlayerOptionAudioStereoPlaybackEnable,
+    TVLPlayerOptionAudioStereoPlaybackPosition,
+    TVLPlayerOptionAudioStereoPlaybackParameter,
+    
 
     // begin ----> 业务交互用的key
     TVLPlayerAPIOptionPrePlayInfo = 60000,

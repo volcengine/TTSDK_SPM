@@ -1,10 +1,10 @@
 
 // Generated header file for bits component
-// date: 2025-09-23 11:58:14.735973
+// date: 2026-04-22 04:11:25.049533
 
 #pragma once
                            
-#define LIVE_CORE_VERSION "15.4.0.71-tob"
+#define LIVE_CORE_VERSION "15.4.0.82-tob"
 #define LIVE_BIZ_IDENTIFIER "tob"
 #define LIVE_BIZ_IS_TOB 1
 #define LIVE_ENABLE_SCREEN_RECORDER 1

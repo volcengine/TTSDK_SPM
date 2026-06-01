@@ -14,6 +14,8 @@
 #import "VeLivePlayerData.h"
 #import "VeLivePlayerStreamData.h"
 
+NS_ASSUME_NONNULL_BEGIN
+
 @interface TVLManager : NSObject
 
 /**
@@ -60,6 +62,11 @@
  Video crop area. Default is CGRectNull, which means no crop.
  */
 @property (nonatomic, assign) CGRect videoCropAreaFrame;
+
+/**
+ Normalize Video crop area. Default is CGRectNull, which means no crop.
+ */
+@property (nonatomic, assign) CGRect normalizeVideoCropAreaFrame;
 
 /**
  Video content area. Which depends on the scale mode of player view.
@@ -284,6 +291,9 @@
 - (void)switchCurrentItemPreferencesWithSupportedPreferences:(TVLPlayerItemPreferences *_Nonnull)preferences;
 
 - (void)smoothlySwitchCurrentItemResolution:(TVLMediaResolutionType)newResolution switchReason:(TVLPlayerSmoothSwitchReason)switchReason completion:(TVLSwitchResolutionCompletion _Nullable)completion;
+
+- (void)requestRecommendedStartUpResolutionWithCurrentPlayerItem;
+
 /**
  Return true if in preloading state(temporary for rts only)
  */
@@ -463,7 +473,18 @@ Set Lut filter
  set upRadio,downRadio,hurryStartMs,slowPlayTime
  */
 - (void)setTTLivePlayerSpeedRange:(float)upRadio downRadio:(float)downRadio hurryStartMs:(int)hurryStartMs slowPlayTime:(int)slowPlayTime;
+
+
+/**
+ audio stereo playback
+ */
+- (void)enableAudioStereoPlayback:(TVLAudioStereoPlaybackPosition)position parameter:(NSString*)parameter;
+- (void)disableAudioStereoPlayback;
+- (void)updateAudioStereoPlaybackParameter:(NSString*)parameter;
+
+
 @end
 
+NS_ASSUME_NONNULL_END
 
 #endif /* TVLManager_Interface_h */
