@@ -23,3 +23,8 @@
 如需更详细的功能集成说明和 API 文档，请参考官网文档：  
 - [视频直播](https://www.volcengine.com/docs/6469/81141)
 - [视频点播](https://www.volcengine.com/docs/4/52)
+
+
+## Security and privacy
+This project takes security seriously. 
+For vulnerability reporting and supported versions, see [SECURITY.md](SECURITY.md)
