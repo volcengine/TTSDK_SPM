@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<key>BuildMachineOSBuild</key>
-	<string>23H730</string>
+	<string>23H124</string>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleExecutable</key>
@@ -17,7 +17,7 @@
 	<key>CFBundlePackageType</key>
 	<string>FMWK</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.50.3</string>
+	<string>1.513.2</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleSupportedPlatforms</key>
@@ -25,7 +25,7 @@
 		<string>iPhoneOS</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>184840052</string>
+	<string>223916453</string>
 	<key>DTCompiler</key>
 	<string>com.apple.compilers.llvm.clang.1_0</string>
 	<key>DTPlatformBuild</key>
@@ -45,9 +45,9 @@
 	<key>MinimumOSVersion</key>
 	<string>11.0</string>
 	<key>TTSDK_IDENTIFIER</key>
-	<string>eed10a57387ff9723198ed1cf36d67de_dcccf7066869056769422773eb322ea8</string>
+	<string>2eaec1859929afa0ae6375cbc66f1563_9b6355605d8c191e3d9b52a325a24a2a</string>
 	<key>TTSDK_VERSION_STRING</key>
-	<string>1.50.3-standard</string>
+	<string>1.513.2-standard</string>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>
