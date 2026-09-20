@@ -17,7 +17,7 @@
 	<key>CFBundlePackageType</key>
 	<string>FMWK</string>
 	<key>CFBundleShortVersionString</key>
-	<string>1.513.2</string>
+	<string>1.513.3</string>
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleSupportedPlatforms</key>
@@ -25,7 +25,7 @@
 		<string>iPhoneOS</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>223916453</string>
+	<string>238332636</string>
 	<key>DTCompiler</key>
 	<string>com.apple.compilers.llvm.clang.1_0</string>
 	<key>DTPlatformBuild</key>
@@ -45,9 +45,9 @@
 	<key>MinimumOSVersion</key>
 	<string>11.0</string>
 	<key>TTSDK_IDENTIFIER</key>
-	<string>3f207d585f4ba049f7015a4a9b506cd9_698c86ea8c463c779fbd807e5404d066</string>
+	<string>29b681f34c068e5b60b6393a88480c96_4823f4eb2e33fbd5b19dfe9da70babe9</string>
 	<key>TTSDK_VERSION_STRING</key>
-	<string>1.513.2-standard</string>
+	<string>1.513.3-standard</string>
 	<key>UIDeviceFamily</key>
 	<array>
 		<integer>1</integer>
