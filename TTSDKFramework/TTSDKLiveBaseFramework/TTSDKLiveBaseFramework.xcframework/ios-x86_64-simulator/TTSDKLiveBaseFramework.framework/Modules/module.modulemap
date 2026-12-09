@@ -1,5 +1,0 @@
-framework module TTSDKLiveBaseFramework {
-  umbrella header "TTSDKLiveBaseFramework.h"
-  export *
-  module * { export * }
-}

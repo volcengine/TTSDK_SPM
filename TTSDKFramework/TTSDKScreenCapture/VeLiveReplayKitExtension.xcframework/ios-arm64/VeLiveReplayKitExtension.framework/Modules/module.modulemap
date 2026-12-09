@@ -1,6 +1,0 @@
-framework module VeLiveReplayKitExtension {
-  umbrella header "VeLiveReplayKitExtension-umbrella.h"
-
-  export *
-  module * { export * }
-}

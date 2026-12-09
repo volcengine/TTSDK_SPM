@@ -1,5 +1,0 @@
-framework module TTSDKPlayerQuic {
-  umbrella header "TTSDKPlayerQuic.h"
-  export *
-  module * { export * }
-}

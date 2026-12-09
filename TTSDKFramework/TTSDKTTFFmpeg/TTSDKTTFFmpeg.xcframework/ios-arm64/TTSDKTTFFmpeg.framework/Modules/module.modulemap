@@ -1,5 +1,0 @@
-framework module TTSDKTTFFmpeg {
-  umbrella header "TTSDKTTFFmpeg.h"
-  export *
-  module * { export * }
-}

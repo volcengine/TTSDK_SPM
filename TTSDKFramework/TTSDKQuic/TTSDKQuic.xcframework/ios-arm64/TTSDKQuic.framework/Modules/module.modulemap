@@ -1,5 +1,0 @@
-framework module TTSDKQuic {
-  umbrella header "TTSDKQuic.h"
-  export *
-  module * { export * }
-}

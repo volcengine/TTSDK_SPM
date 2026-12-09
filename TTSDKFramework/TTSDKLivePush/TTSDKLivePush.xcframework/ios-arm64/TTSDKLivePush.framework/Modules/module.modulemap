@@ -1,5 +1,0 @@
-framework module TTSDKLivePush {
-  umbrella header "TTSDKLivePush.h"
-  export *
-  module * { export * }
-}

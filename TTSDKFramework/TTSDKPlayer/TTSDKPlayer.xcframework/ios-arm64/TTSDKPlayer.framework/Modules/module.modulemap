@@ -1,5 +1,0 @@
-framework module TTSDKPlayer {
-  umbrella header "TTSDKPlayer.h"
-  export *
-  module * { export * }
-}
